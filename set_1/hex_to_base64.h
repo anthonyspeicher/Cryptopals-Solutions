@@ -1,16 +1,5 @@
-/**
- * Author: Anthony Speicher
- * Date: 6/14/2026
- * Description: converts hex string to base 64 with no external libraries
-**/
-
-/// test: 49276d206b696c6c696e6720796f757220627261696e206c696b65206120706f69736f6e6f7573206d757368726f6f6d
-/// should produce: SSdtIGtpbGxpbmcgeW91ciBicmFpbiBsaWtlIGEgcG9pc29ub3VzIG11c2hyb29t
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <stdint.h>
-#include <string.h>
+#ifndef HEX_TO_BASE
+#define HEX_TO_BASE
 
 int hex_to_number(char hex) {
   if (hex <= '9') return hex - '0';
@@ -19,24 +8,14 @@ int hex_to_number(char hex) {
   return -1;
 }
 
-int main() {
-  char hex[258];
+int base64_to_number(char hex) {
+
+}
+
+void hex_to_base64(char hex[], char decoded[], int hex_length) {
   char base64_alphabet[64] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
-  char padding[4] = {};
-  char decoded[91];
   int decoded_length = 0;
-
-  uint8_t current;
-
-  printf("Enter hexidecimal string to be converted: ");
-  scanf("%257s", hex);
-  int hex_length = strlen(hex);
-
-  /// hex string size verification
-  if (hex_length % 2 != 0) {
-    printf("Invalid hexidecimal number.");
-    exit(1);
-  }
+  char padding[4] = {};
 
   /// add padding and normalize hex so it will always be valid
   if (hex_length % 6 == 2) {
@@ -59,7 +38,6 @@ int main() {
   }
 
   hex_length = strlen(hex);
-  printf("\nHex length: %i\n", hex_length);
 
   for (size_t i = 0; i < hex_length; i += 3) {
     /// iterates through every char in array hex
@@ -85,5 +63,6 @@ int main() {
 
   /// output results
   decoded[decoded_length] = '\0';
-  printf("The converted string is: %s\n", decoded);
 }
+
+#endif
