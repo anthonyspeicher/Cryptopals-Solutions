@@ -23,7 +23,7 @@ int main() {
   char hex[258];
   char base64_alphabet[64] = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
   char padding[4] = {};
-  char decoded[90];
+  char decoded[91];
   int decoded_length = 0;
 
   uint8_t current;
@@ -50,6 +50,7 @@ int main() {
   } else if (hex_length % 6 == 4) {
     for (size_t i = 0; i < 2; i++) {
       hex[hex_length + i] = '0';
+      hex[hex_length + i + 1] = '\0';
 
       if (i % 2 == 0) {
         padding[i] = '=';
@@ -58,16 +59,21 @@ int main() {
   }
 
   hex_length = strlen(hex);
+  printf("\nHex length: %i\n", hex_length);
 
   for (size_t i = 0; i < hex_length; i += 3) {
     /// iterates through every char in array hex
 
     /// first grouping of 6 bits
-    decoded[decoded_length] = base64_alphabet[hex_to_number(hex[i]) << 2 + (hex_to_number(hex[i + 1]) & 12) >> 2];
+    decoded[decoded_length] = base64_alphabet[
+      (hex_to_number(hex[i]) << 2) | ((hex_to_number(hex[i + 1]) & 12) >> 2)
+    ];
     decoded_length++;
 
     /// second grouping of 6 bits
-    decoded[decoded_length] = base64_alphabet[(hex_to_number(hex[i + 1]) & 3) << 4 + hex_to_number(hex[i + 2])];
+    decoded[decoded_length] = base64_alphabet[
+      ((hex_to_number(hex[i + 1]) & 3) << 4) | hex_to_number(hex[i + 2])
+    ];
     decoded_length++;
   }
 
@@ -78,5 +84,6 @@ int main() {
   }
 
   /// output results
-  printf("The converted string is: %s", decoded);
+  decoded[decoded_length] = '\0';
+  printf("The converted string is: %s\n", decoded);
 }
